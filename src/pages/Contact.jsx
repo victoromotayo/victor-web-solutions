@@ -2,11 +2,14 @@
 import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 
+
 const Contact = () => {
+  const params = new URLSearchParams(window.location.search);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    service: "Business Website Development",
+    service: params.get("service") || "Business Website Development",
     message: "",
   });
 
@@ -203,10 +206,27 @@ const Contact = () => {
               value={formData.service}
               onChange={handleChange}
             >
-              <option>Business Website Development</option>
-              <option>Landing Page Development</option>
-              <option>Website Redesign</option>
-              <option>Other Enquiry</option>
+              <option value="Business Website Development">
+                Business Website Development
+              </option>
+              <option value="Landing Page Development">
+                Landing Page Development
+              </option>
+              <option value="Website Redesign">
+                Website Redesign
+              </option>
+              <option value="Business Starter">
+                Business Starter Package
+              </option>
+              <option value="Professional Business">
+                Professional Business Package
+              </option>
+              <option value="Premium Business">
+                Premium Business Package
+              </option>
+              <option value="Other Enquiry">
+                Other Enquiry
+              </option>
             </select>
 
             <label htmlFor="message">Project Details</label>

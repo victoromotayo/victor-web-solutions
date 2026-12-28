@@ -77,6 +77,71 @@ const process = [
   },
 ];
 
+
+const pricingPlans = [
+  {
+    name: "Business Starter",
+    label: "STARTER PACKAGE",
+    naira: "₦80,000",
+    dollar: "$60",
+    description:
+      "A professional online presence for startups and small businesses.",
+    features: [
+      "Up to 3 website pages",
+      "Professional website design",
+      "Mobile and tablet responsiveness",
+      "About and services sections",
+      "Contact form",
+      "WhatsApp integration",
+      "Basic SEO setup",
+      "Website deployment",
+    ],
+    popular: false,
+  },
+  {
+    name: "Professional Business",
+    label: "MOST POPULAR",
+    naira: "₦150,000",
+    dollar: "$110",
+    description:
+      "A complete website solution for growing businesses.",
+    features: [
+      "Up to 5 website pages",
+      "Custom website design",
+      "Mobile and tablet responsiveness",
+      "Services and portfolio sections",
+      "Contact and enquiry forms",
+      "WhatsApp integration",
+      "Basic SEO setup",
+      "Performance optimisation",
+      "Website deployment",
+      "2 revision rounds",
+    ],
+    popular: true,
+  },
+  {
+    name: "Premium Business",
+    label: "ADVANCED PACKAGE",
+    naira: "₦250,000+",
+    dollar: "$180+",
+    description:
+      "Advanced website solutions for established businesses.",
+    features: [
+      "Up to 8 website pages",
+      "Premium custom design",
+      "Advanced interactive features",
+      "Responsive layouts",
+      "Advanced enquiry functionality",
+      "SEO setup",
+      "Performance optimisation",
+      "Website deployment",
+      "3 revision rounds",
+    ],
+    popular: false,
+  },
+];
+
+
 const Services = () => {
   return (
     <>
@@ -124,6 +189,88 @@ const Services = () => {
           ))}
         </div>
       </section>
+
+
+      <section className="section pricing-section">
+        <div className="container">
+
+          <div className="section-heading pricing-heading">
+            <div>
+              <span className="eyebrow">SIMPLE & TRANSPARENT PRICING</span>
+              <h2>Choose the Right Website Package.</h2>
+              <p>
+                Professional website solutions designed to fit
+                your business needs and budget.
+              </p>
+            </div>
+          </div>
+
+          <div className="pricing-grid">
+            {pricingPlans.map((plan) => (
+              <article
+                className={`pricing-card ${
+                  plan.popular ? "pricing-popular" : ""
+                }`}
+                key={plan.name}
+              >
+                <span className="pricing-label">
+                  {plan.label}
+                </span>
+
+                <h3>{plan.name}</h3>
+
+                <p className="pricing-description">
+                  {plan.description}
+                </p>
+
+                <div className="pricing-amount">
+                  <strong>{plan.naira}</strong>
+                  <span>{plan.dollar}</span>
+                </div>
+
+                <small className="pricing-currency-note">
+                  Naira / US Dollar
+                </small>
+
+                <div className="pricing-divider"></div>
+
+                <h4>What's included</h4>
+
+                <ul>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>
+                      <span>✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  to={`/contact?service=${encodeURIComponent(
+                    plan.name
+                  )}`}
+                  className={
+                    plan.popular
+                      ? "btn btn-primary pricing-button"
+                      : "btn btn-outline pricing-button"
+                  }
+                >
+                  Get Started ↗
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <p className="pricing-note">
+            Prices are starting estimates. Final quotes depend on
+            project requirements. Domain, hosting and third-party
+            subscription costs are billed separately. USD prices
+            are indicative and may change with exchange rates.
+          </p>
+
+        </div>
+      </section>
+
 
       <section className="section">
         <div className="container">
