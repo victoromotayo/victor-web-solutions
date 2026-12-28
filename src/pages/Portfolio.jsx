@@ -8,12 +8,13 @@ const Portfolio = () => {
     <>
       <PageHeader
         label="MY PORTFOLIO"
-        title="Selected Work & Development Projects."
-        description="A collection of digital experiences demonstrating my approach to web development, functionality and design."
+        title="Ideas Turned Into Digital Experiences."
+        description="Explore selected development projects showcasing my approach to design, functionality and building practical web solutions."
       />
 
       <section className="section">
         <div className="container portfolio-list">
+
           {projects.map((project) => (
             <article
               className="portfolio-detail"
@@ -22,31 +23,66 @@ const Portfolio = () => {
             >
               <div className={`portfolio-preview ${project.theme}`}>
                 <div className="preview-browser">
+
                   <div className="window-controls">
-                    <i></i><i></i><i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
                   </div>
+
                   <div className="preview-content">
                     <span>{project.category}</span>
+
                     <h2>{project.name}</h2>
+
+                    <p className="mockup-caption">
+                      Digital experience preview
+                    </p>
+
                     <div className="preview-decoration"></div>
+
+                    <div className="mockup-lines">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                    <div className="mockup-action">
+                      Explore Project
+                    </div>
                   </div>
+
                 </div>
+
+                <span className="preview-number">
+                  {project.number}
+                </span>
               </div>
 
               <div className="portfolio-description">
+
                 <span className="eyebrow">
                   PROJECT {project.number} · {project.status}
                 </span>
 
                 <h2>{project.name}</h2>
-                <p>{project.description}</p>
+
+                <p>{project.overview || project.description}</p>
+
+                <div className="project-role">
+                  <strong>My role</strong>
+                  <p>{project.role}</p>
+                </div>
 
                 <h4>Key features</h4>
+
                 <ul>
                   {project.features.map((feature) => (
                     <li key={feature}>✓ {feature}</li>
                   ))}
                 </ul>
+
+                <h4>Technologies used</h4>
 
                 <div className="project-tags">
                   {project.technologies.map((tech) => (
@@ -54,17 +90,14 @@ const Portfolio = () => {
                   ))}
                 </div>
 
-                <p className="project-note">
-                  This project is presented as a portfolio case study.
-                  Contact me to discuss a similar solution for your business.
-                </p>
-
                 <Link to="/contact" className="text-link">
                   Discuss a Similar Project ↗
                 </Link>
+
               </div>
             </article>
           ))}
+
         </div>
       </section>
     </>

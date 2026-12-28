@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 
 import Navbar from "./components/Navbar";
@@ -44,9 +44,9 @@ const AppLayout = () => {
               <div className="not-found">
                 <h1>404</h1>
                 <h2>Page Not Found</h2>
-                <a href="/" className="btn btn-primary">
+                <Link to="/" className="btn btn-primary">
                   Return Home
-                </a>
+                </Link>
               </div>
             }
           />

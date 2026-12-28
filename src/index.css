@@ -1397,3 +1397,308 @@ a {
     height: 220px;
   }
 }
+
+
+/* ENHANCED PORTFOLIO PREVIEWS */
+
+.portfolio-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-browser {
+  position: relative;
+  z-index: 2;
+  transform: rotate(-2deg);
+  transition: transform 0.35s ease;
+}
+
+.portfolio-detail:hover .preview-browser {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.preview-content {
+  min-height: 230px;
+}
+
+.mockup-caption {
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.mockup-lines {
+  display: flex;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.mockup-lines span {
+  height: 6px;
+  width: 35px;
+  border-radius: 10px;
+  background: #dbeafe;
+}
+
+.mockup-action {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 7px 12px;
+  background: #2563eb;
+  color: white;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.preview-number {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 45px;
+  font-weight: 800;
+  color: rgba(16, 27, 48, 0.13);
+}
+
+.project-role {
+  background: #f5f7fb;
+  padding: 15px;
+  border-left: 3px solid #2563eb;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.project-role strong {
+  display: block;
+  font-size: 12px;
+  color: #101b30;
+  margin-bottom: 6px;
+}
+
+.project-role p {
+  margin: 0;
+  font-size: 12px;
+}
+
+
+
+/* ABOUT PAGE ENHANCEMENTS */
+
+.about-visual {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.about-visual > span {
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-visual small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.about-content > p {
+  line-height: 1.9;
+}
+
+.service-number {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.cta-section > p {
+  max-width: 620px;
+  margin: 15px auto 25px;
+  line-height: 1.8;
+  color: white;
+}
+
+.cta-section > h2 {
+  color: whitesmoke;
+  font-size: 30px;
+}
+
+@media (max-width: 700px) {
+  .about-visual {
+    min-height: 280px;
+  }
+}
+
+
+
+/* PROFESSIONAL ABOUT PROFILE PHOTO */
+
+.about-visual.about-photo {
+  position: relative;
+  min-height: 430px;
+  height: 430px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--navy);
+  display: block;
+  box-shadow: 0 20px 45px rgba(16, 27, 48, 0.15);
+}
+
+.about-profile-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 62% 30%;
+  transition: transform 0.5s ease;
+}
+
+.about-visual.about-photo:hover .about-profile-image {
+  transform: scale(1.04);
+}
+
+.about-photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 27, 48, 0.95),
+    rgba(16, 27, 48, 0)
+  );
+  color: white;
+}
+
+.about-photo-caption span {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.about-photo-caption small {
+  color: #dbeafe;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 700px) {
+  .about-visual.about-photo {
+    height: 360px;
+    min-height: 360px;
+  }
+}
+
+
+
+/* SERVICES PAGE ENHANCEMENTS */
+
+.service-ideal {
+  background: var(--light);
+  border-left: 3px solid var(--blue);
+  padding: 13px 15px;
+  margin: 18px 0;
+  border-radius: 5px;
+}
+
+.service-ideal strong {
+  display: block;
+  color: var(--navy);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.service-ideal p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.service-detail-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-detail-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 700px) {
+  .service-detail-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+
+/* CONTACT PAGE ENHANCEMENTS */
+
+.contact-item a {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+  color: var(--blue);
+}
+
+.contact-note {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--light);
+  border-radius: 8px;
+  border-left: 3px solid var(--blue);
+}
+
+.contact-note h4 {
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.contact-note p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+
+/* WHATSAPP CONTACT BUTTON */
+
+.contact-info > .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+.contact-info > .btn:hover {
+  transform: translateY(-2px);
+}
