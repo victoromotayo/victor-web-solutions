@@ -10,6 +10,10 @@ const Contact = () => {
     message: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -17,28 +21,52 @@ const Contact = () => {
       ...previousData,
       [name]: value,
     }));
+
+    setSubmitted(false);
+    setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(
-      `Project Enquiry from ${formData.name}`
-    );
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setError("");
 
-    const body = encodeURIComponent(
-      `Hello Victor,\n\n` +
-      `I would like to discuss a project with you.\n\n` +
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Service Required: ${formData.service}\n\n` +
-      `Project Details:\n${formData.message}\n\n` +
-      `I look forward to hearing from you.\n\n` +
-      `Regards,\n${formData.name}`
-    );
+    const submissionData = new URLSearchParams({
+      "form-name": "project-enquiry",
+      "bot-field": "",
+      ...formData,
+    });
 
-    window.location.href =
-      `mailto:geniusmimivike@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: submissionData.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed.");
+      }
+
+      setSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        service: "Business Website Development",
+        message: "",
+      });
+    } catch (err) {
+      setError(
+        "Sorry, your enquiry could not be submitted. Please try again or contact me through WhatsApp."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -121,7 +149,27 @@ const Contact = () => {
             </div>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form
+            className="contact-form"
+            name="project-enquiry"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+          >
+            <input
+              type="hidden"
+              name="form-name"
+              value="project-enquiry"
+            />
+
+            <p hidden>
+              <label>
+                Don't fill this out:
+                <input name="bot-field" tabIndex="-1" />
+              </label>
+            </p>
+
             <h3>Send a Project Enquiry</h3>
 
             <label htmlFor="name">Your Name</label>
@@ -173,13 +221,31 @@ const Contact = () => {
               minLength={10}
             />
 
-            <button type="submit" className="btn btn-primary">
-              Prepare Email Enquiry ↗
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={isSubmitting}
+            >
+              {isSubmitting
+                ? "Submitting..."
+                : "Submit Project Enquiry ↗"}
             </button>
 
+            {submitted && (
+              <p role="status" className="form-success">
+                Thank you! Your enquiry has been submitted successfully.
+                I'll get back to you soon.
+              </p>
+            )}
+
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+
             <small className="form-note">
-              Your email application will open with your
-              enquiry details prepared.
+              Your enquiry will be submitted securely through this website.
             </small>
           </form>
 
