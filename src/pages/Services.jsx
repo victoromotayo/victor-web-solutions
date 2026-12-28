@@ -141,6 +141,39 @@ const pricingPlans = [
   },
 ];
 
+const faqItems = [
+  {
+    question: "How long does it take to develop a website?",
+    answer:
+      "The timeline depends on the size and complexity of the project. A standard business website may take approximately 1–3 weeks, while larger projects may require more time. The timeline will be agreed upon before development begins.",
+  },
+  {
+    question: "Do I need to provide my own domain and hosting?",
+    answer:
+      "You can provide your own domain and hosting, or I can guide you through purchasing and setting them up. Domain registration and hosting costs are separate from the website development fee.",
+  },
+  {
+    question: "Do you require payment before starting a project?",
+    answer:
+      "Yes. I require a 60% deposit before starting a project, with the remaining 40% payable before the final website launch.",
+  },
+  {
+    question: "Can I request changes after my website is completed?",
+    answer:
+      "Yes. Each package includes a specified number of revision rounds. Additional changes or new features outside the agreed project scope may attract extra charges.",
+  },
+  {
+    question: "Do you work with international clients?",
+    answer:
+      "Absolutely! Victor Web Solutions works with businesses and individuals in Nigeria and internationally. Payments can be discussed in Naira or US Dollars.",
+  },
+  {
+    question: "Do you provide website maintenance after delivery?",
+    answer:
+      "Yes. Website maintenance is available as an additional service. This can include content updates, routine checks, minor fixes and general website support, depending on the agreed maintenance scope.",
+  },
+];
+
 
 const Services = () => {
   return (
@@ -260,6 +293,133 @@ const Services = () => {
               </article>
             ))}
           </div>
+
+
+            <section className="additional-services">
+              <div className="additional-heading">
+                <span className="eyebrow">MORE WAYS I CAN HELP</span>
+                <h2>Additional Services</h2>
+                <p>
+                  Need something beyond the packages? You can
+                  choose any of these services separately.
+                </p>
+              </div>
+
+              <div className="additional-services-grid">
+                <article className="additional-service-card">
+                  <div className="additional-service-icon">↗</div>
+                  <h3>Landing Page Development</h3>
+                  <p>
+                    A focused, conversion-friendly landing page
+                    for your product, campaign or business.
+                  </p>
+                  <div className="additional-price">
+                    <strong>₦50,000</strong>
+                    <span>$40</span>
+                  </div>
+                  <Link
+                    to="/contact?service=Landing%20Page%20Development"
+                    className="additional-service-link"
+                  >
+                    Request Service →
+                  </Link>
+                </article>
+
+                <article className="additional-service-card">
+                  <div className="additional-service-icon">✎</div>
+                  <h3>Website Redesign</h3>
+                  <p>
+                    Give your existing website a fresh,
+                    professional and modern appearance.
+                  </p>
+                  <div className="additional-price">
+                    <strong>₦70,000</strong>
+                    <span>$50</span>
+                  </div>
+                  <Link
+                    to="/contact?service=Website%20Redesign"
+                    className="additional-service-link"
+                  >
+                    Request Service →
+                  </Link>
+                </article>
+
+                <article className="additional-service-card">
+                  <div className="additional-service-icon">＋</div>
+                  <h3>Additional Website Page</h3>
+                  <p>
+                    Add extra pages to your existing website
+                    beyond your selected package.
+                  </p>
+                  <div className="additional-price">
+                    <strong>₦15,000</strong>
+                    <span>$12</span>
+                  </div>
+                  <Link
+                    to="/contact?service=Additional%20Website%20Page"
+                    className="additional-service-link"
+                  >
+                    Request Service →
+                  </Link>
+                </article>
+
+                <article className="additional-service-card">
+                  <div className="additional-service-icon">⚙</div>
+                  <h3>Website Maintenance</h3>
+                  <p>
+                    Keep your website updated, maintained
+                    and running smoothly.
+                  </p>
+                  <div className="additional-price">
+                    <strong>₦20,000/month</strong>
+                    <span>$15/month</span>
+                  </div>
+                  <Link
+                    to="/contact?service=Website%20Maintenance"
+                    className="additional-service-link"
+                  >
+                    Request Service →
+                  </Link>
+                </article>
+              </div>
+            </section>
+
+          
+          <section className="faq-section">
+            <div className="faq-container">
+              <div className="faq-heading">
+                <span className="eyebrow">GOT QUESTIONS?</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>
+                  Everything you need to know before starting
+                  your website project with me.
+                </p>
+              </div>
+
+              <div className="faq-list">
+                {faqItems.map((item, index) => (
+                  <details className="faq-item" key={index}>
+                    <summary>
+                      <span>{item.question}</span>
+                      <span className="faq-icon"></span>
+                    </summary>
+
+                    <div className="faq-answer">
+                      <p>{item.answer}</p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+
+              <div className="faq-contact">
+                <p>Still have questions about your project?</p>
+                <Link to="/contact" className="btn btn-primary">
+                  Let's Talk About Your Project ↗
+                </Link>
+              </div>
+            </div>
+          </section>
+
 
           <p className="pricing-note">
             Prices are starting estimates. Final quotes depend on

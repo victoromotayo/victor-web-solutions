@@ -13,6 +13,9 @@ const projects = [
     technologies: ["React", "CSS", "Node.js", "PostgreSQL"],
     theme: "theme-blue",
     status: "Development Project",
+    visualType: "Conceptual Preview",
+    image: "/images/student-assist-hub.webp",
+
     features: [
       "Accommodation listings",
       "Student marketplace",
@@ -40,6 +43,8 @@ const projects = [
     technologies: ["React", "CSS", "Express", "PostgreSQL"],
     theme: "theme-purple",
     status: "Development Project",
+    visualType: "Conceptual Preview",
+    image: "/images/family-lineage.webp",
     features: [
       "Interactive family trees",
       "Family member management",
@@ -67,6 +72,8 @@ const projects = [
     technologies: ["React", "CSS", "JavaScript"],
     theme: "theme-green",
     status: "Concept Project",
+    visualType: "Conceptual Preview",
+    image: "/images/prime-estates.webp",
     features: [
       "Property listings",
       "Property search",

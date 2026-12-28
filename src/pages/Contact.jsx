@@ -224,6 +224,12 @@ const Contact = () => {
               <option value="Premium Business">
                 Premium Business Package
               </option>
+              <option value="Additional Website Page">
+                Additional Website Page
+              </option>
+              <option value="Website Maintenance">
+                Website Maintenance
+              </option>
               <option value="Other Enquiry">
                 Other Enquiry
               </option>

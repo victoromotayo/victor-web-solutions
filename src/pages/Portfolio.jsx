@@ -22,41 +22,54 @@ const Portfolio = () => {
               key={project.slug}
             >
               <div className={`portfolio-preview ${project.theme}`}>
-                <div className="preview-browser">
 
-                  <div className="window-controls">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </div>
-
-                  <div className="preview-content">
-                    <span>{project.category}</span>
-
-                    <h2>{project.name}</h2>
-
-                    <p className="mockup-caption">
-                      Digital experience preview
-                    </p>
-
-                    <div className="preview-decoration"></div>
-
-                    <div className="mockup-lines">
-                      <span></span>
-                      <span></span>
-                      <span></span>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.name} project screenshot`}
+                    className="portfolio-project-image"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="preview-browser">
+                    <div className="window-controls">
+                      <i></i>
+                      <i></i>
+                      <i></i>
                     </div>
 
-                    <div className="mockup-action">
-                      Explore Project
+                    <div className="preview-content">
+                      <span>{project.category}</span>
+
+                      <h2>{project.name}</h2>
+
+                      <p className="mockup-caption">
+                        Conceptual project preview
+                      </p>
+
+                      <div className="preview-decoration"></div>
+
+                      <div className="mockup-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+
+                      <div className="mockup-action">
+                        Explore Project
+                      </div>
                     </div>
                   </div>
-
-                </div>
+                )}
 
                 <span className="preview-number">
                   {project.number}
                 </span>
+
+                <span className="project-visual-badge">
+                  {project.visualType}
+                </span>
+
               </div>
 
               <div className="portfolio-description">
@@ -67,7 +80,9 @@ const Portfolio = () => {
 
                 <h2>{project.name}</h2>
 
-                <p>{project.overview || project.description}</p>
+                <p>
+                  {project.overview || project.description}
+                </p>
 
                 <div className="project-role">
                   <strong>My role</strong>
@@ -90,7 +105,10 @@ const Portfolio = () => {
                   ))}
                 </div>
 
-                <Link to="/contact" className="text-link">
+                <Link
+                  to="/contact"
+                  className="text-link"
+                >
                   Discuss a Similar Project ↗
                 </Link>
 
